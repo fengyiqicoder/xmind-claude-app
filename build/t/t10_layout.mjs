@@ -29,7 +29,7 @@ for(const [loc,dark,plat] of [['en-US',false,'mac'],['zh-CN',true,'win']]){
  const xm=await ev(p,async()=>{const z=await JSZip.loadAsync(await toXmind([M]));const j=JSON.parse(await z.file('content.json').async('string'));return JSON.stringify(j).includes('tag-red')});ok(xm,tag+' 4 tag marker saved in .xmind');
  // 5 Settings › General
  await ev(p,()=>showSettings('general'));await sleep(60);
- ok(await ev(p,()=>['settbfx','setweek','setspell'].every(id=>!!document.getElementById(id))&&[...sheetin.querySelectorAll('.disabledsw input')].length>=2),tag+' 5 General rows present');
+ ok(await ev(p,()=>['settbfx','setweek','setspell'].every(id=>!!document.getElementById(id))&&[...sheetin.querySelectorAll('.disabledsw input')].length===1),tag+' 5 General rows present (Usage Statistics removed, Quick Entry at Login disabled)');
  await p.selectOption('#settbfx','blur');ok(await ev(p,()=>document.body.classList.contains('tbfx-blur')),tag+' 5 Toolbar Button Effect works');await p.selectOption('#settbfx','glass');
  await p.click('#setspell');ok(await ev(p,()=>store.get('spell')===false&&editor.spellcheck===false),tag+' 5 Spell check off');await p.click('#setspell');
  await p.selectOption('#setweek','0');await ev(p,()=>showSettings('calendar'));await sleep(60);ok(await ev(p,zh=>document.querySelector('.calgrid b').textContent===(zh?'日':'Sun'),zh),tag+' 5 Week Starts On changes the calendar');

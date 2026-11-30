@@ -38,7 +38,7 @@ The rule (owner, 2026-11-30): **100% layout; commonly used features run as code;
 | Recents and thumbnails | kept locally (IndexedDB, rendered by the same renderer) |
 | 文件缓存 File Cache | versions kept on this computer (last 40, one every few minutes), restore or open as a copy |
 | 分享 Share ▸ E-mail / Custom | E-mail opens the person's own mail app with the outline; Copy as Markdown / Outline Text / Image; labelled as such |
-| Share links, collaboration, comments, Evernote | not shown (need a server or other people) |
+| Share links, collaboration, comments, Evernote, usage statistics, Xmind sign-in, News, Feedback, Upgrade | removed from the interface (need a server or other people) |
 | 升级 / Pro / PRO badges | not shown; every feature unlocked |
 | AI sign-in and credits | none; Claude runs on the person's plan; only the text sent with an AI action leaves the computer |
 
@@ -169,9 +169,9 @@ Users: many / few. Frequency: frequent / occasional. Evidence: D = on the defaul
 | View menu | Navigation Panel | 导航面板 | View | few | occasional |  | few+occasional | **LOCAL** | switches to the Outliner (the topic tree) |
 | View menu | Format Panel / Toolbar / Show Tab Bar / Hide Sheet Bar | 格式面板 / 工具栏 / 显示标签页栏 / 隐藏画布栏 | View | many | occasional |  | many+occasional | **CODE** |  |
 | App and Help menus | About Xmind AI Alt / Settings / Open Quick Entry | 关于 / 设置 / 打开快捷输入 | Xmind / Help | many | occasional |  | many+occasional | **CODE** | Quick Entry: type an outline, get a map |
-| App and Help menus | Upgrade | 升级 | Xmind / Help | many | occasional |  | many+occasional | **NO** | not shown: everything is free |
-| App and Help menus | Help: Sign In | 登录 | Xmind / Help | many | occasional |  | many+occasional | **LOCAL** | opens the local profile |
-| App and Help menus | Help: News / Feedback | 资讯 / 反馈 | Xmind / Help | few | occasional |  | few+occasional | **NO** | need Xmind's server: shown disabled with the reason |
+| App and Help menus | Upgrade | 升级 | Xmind / Help | many | occasional |  | many+occasional | **REMOVED** | paid plan upsell needs Xmind's server and an account; nothing in its place (everything is free) |
+| App and Help menus | Help: Sign In | 登录 | Xmind / Help | many | occasional |  | many+occasional | **REMOVED** | Xmind account sign-in needs a server; the account slot on Home stays as the local profile (LOCAL) |
+| App and Help menus | Help: News / Feedback | 资讯 / 反馈 | Xmind / Help | few | occasional |  | few+occasional | **REMOVED** | need Xmind's server; Help starts with User Guide |
 | App and Help menus | Help: User Guide / Key Assist / Quick Start | 使用指南 / 快捷键助手 / 快速入门 | Xmind / Help | few | occasional |  | few+occasional | **CODE** | Quick Start opens the Welcome map |
 | Format panel › Style | Quick Style (Very Important / Important / Cross Out / Default) | 快速样式 | Right panel, topic selected | many | occasional | P | many+occasional | **CODE (P)** | Shift+Alt+1/2/3/0 |
 | Format panel › Style | Shape (Rectangle, Rounded, Underline, Double-Underline, Ellipse, Diamond, Parallelogram, Stadium, Hexagon, Octagon, …) | 形状 | Right panel, topic selected | many | frequent | P | many+frequent | **CODE (P)** |  |
@@ -214,7 +214,7 @@ Users: many / few. Frequency: frequent / occasional. Evidence: D = on the defaul
 | Settings | General: Week Starts On | 一周开始于 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **CODE** | calendar grid |
 | Settings | General: Check Spelling While Typing | 键入时检查拼写 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **CODE** | topic editor, notes, AI boxes |
 | Settings | General: Launch Quick Entry at Login | 进入系统后启动快捷输入 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **NO** | shown off and disabled: a web app can't start with the computer (Quick Entry itself is in the app menu) |
-| Settings | General: Send Usage Statistics | 自动发送使用统计 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **NO** | shown off and disabled: nothing is sent from this app |
+| Settings | General: Send Usage Statistics | 自动发送使用统计 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **REMOVED** | sending usage statistics needs a server; nothing is sent |
 | Settings | Editor: Default Zoom | 默认缩放级别 | Xmind › Settings (Cmd+,) | few | occasional | P | few+occasional | **CODE (P)** | Fit Map or 50–200% when a map opens |
 | Settings | Editor: Use Last Skeleton and Color Theme | 使用上次的骨架和配色方案 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **CODE** | new blank maps take the last structure, theme and palette |
 | Settings | Editor: Always Show Smart Guides | 始终显示智能辅助线 | Xmind › Settings (Cmd+,) | few | occasional | C | few+occasional | **CODE (C)** | alignment guides + snapping while moving a floating topic |
@@ -222,29 +222,29 @@ Users: many / few. Frequency: frequent / occasional. Evidence: D = on the defaul
 | Settings | Editor: Show Floating Toolbar, Show Add Topic Button | 选中主题时：显示浮动工具栏 / 显示添加主题按钮 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **CODE** |  |
 | Settings | Calendar: Base Calendar, month grid, Working Days, Exceptions (+) | 日历：基础日历 / 月历 / 工作日 / 例外 | Xmind › Settings (Cmd+,) | few | occasional | P | few+occasional | **CODE (P)** | kept on this computer; used when AI plans task dates (Insert › Task) |
 | Settings | Share: Email | 分享：邮箱 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **LOCAL** | mail app |
-| Settings | Share: Evernote | 分享：印象笔记 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **NO** | needs an online account: shown disabled |
+| Settings | Share: Evernote | 分享：印象笔记 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **REMOVED** | needs an online Evernote account; Settings › Share keeps Email (opens your own mail app) |
 | Settings | Shortcuts: filter, search, Reset All, editable keys | 快捷键：筛选 / 搜索 / 全部重设 / 可编辑按键 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **CODE** | rebinding works on the next key press, is saved, detects conflicts, and menus show the new key |
 | Window menu | Window menu: Minimize, Zoom, Bring All to Front, Home, open files | 窗口 | Menu bar, between View and Help | few | occasional |  | few+occasional | **CODE** | Minimize shown disabled (the window's own button does it) |
 | Home | Menu button (browser tab only) | 菜单 | Home header (Xmind keeps the system menu bar) | few | occasional |  | few+occasional | **CODE** | in a browser tab Home covers the in-window menu bar, so a ☰ opens the same menus; hidden in the installed Mac app |
-| Cloud | Share links, collaboration, comments, presence | 分享链接 / 协作 | account / cloud | few | occasional |  | few+occasional | **NO** | not shown (need a server and other people) |
+| Cloud | Share links, collaboration, comments, presence | 分享链接 / 协作 | account / cloud | few | occasional |  | few+occasional | **REMOVED** | need a server and other people |
 | Cloud | Xmind Cloud sync / All Maps | 云同步 | account / cloud | few | occasional |  | few+occasional | **LOCAL** | local library in IndexedDB + real .xmind files |
 | Cloud | AI credits / sign-in for AI | AI 点数 / 登录 | account / cloud | few | occasional |  | few+occasional | **LOCAL** | none: runs on the person's Claude plan |
 
 ## 8. Counts
 
-| Quadrant | Controls | CODE | AI | LOCAL | NO | GAP |
-|---|---|---|---|---|---|---|
-| many+frequent | 35 | 35 | 0 | 0 | 0 | 0 |
-| many+occasional | 41 | 36 | 2 | 2 | 1 | 0 |
-| few+frequent | 0 | 0 | 0 | 0 | 0 | 0 |
-| few+occasional | 73 | 53 | 5 | 10 | 5 | 0 |
-| **Total** | 149 | 124 | 7 | 12 | 6 | 0 |
+| Quadrant | Controls | CODE | AI | LOCAL | NO | REMOVED | GAP |
+|---|---|---|---|---|---|---|---|
+| many+frequent | 35 | 35 | 0 | 0 | 0 | 0 | 0 |
+| many+occasional | 41 | 36 | 2 | 1 | 0 | 2 | 0 |
+| few+frequent | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| few+occasional | 73 | 53 | 5 | 10 | 1 | 4 | 0 |
+| **Total** | 149 | 124 | 7 | 11 | 1 | 6 | 0 |
 
 Many + frequent controls are all code. Most occasional and few-user controls are code too, because they were hand-built before the rule changed (kept, per the rule) or pass the filter (pickers you must see, continuous manipulation, exact file output, live modes). Work done after the rule went to AI (Task, Unify Sibling Topic Length, Customize Style, Map Refine, Reorganize) or to a local equivalent (Gantt Chart, Navigation Panel, Attachment, Audio Note, File Cache, Share, Set File Password).
 
 ## 9. Gaps and limits
 
-- GAP count is 0: every control Xmind shows is CODE, AI, LOCAL, or NO only where it needs a server or other people (Upgrade, News, Feedback, Evernote, share links / collaboration).
+- GAP count is 0. Networked controls are REMOVED from the interface (owner rule 2026-11-30, p24): Upgrade, Help › Sign In, Help › News, Help › Feedback, Settings › General › Send Usage Statistics, Settings › Share › Evernote, share links / collaboration. The one NO left is Launch Quick Entry at Login: shown off and disabled because a web app can't start with the computer (not a network reason; left for the owner to decide).
 - Stated limits: Set File Password writes an encrypted copy in our own format (AES-256-GCM with a PBKDF2 key); only this app opens it, and the dialog says Xmind can't. Free-position offsets, end arrows, notes-under-topic and the other new display options live in this app's storage and backups but are not written into .xmind files. Palettes, fonts, stickers and illustrations are our own, not Xmind's artwork.
 - Not verified in the real installed window: the native Mac menu bar (tested with a stubbed desktop API only).
 
