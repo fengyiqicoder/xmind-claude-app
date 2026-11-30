@@ -3375,8 +3375,8 @@ function welcomeMap(){const mac=/Mac|iPhone|iPad|iPod/.test((navigator.userAgent
 </script>
 <script>
 /*INSTALL_PROMPT*/
-/* When this artifact is open in Claude Desktop but not installed as an app yet, invite the person
-   to install it. Shows once per session; the install itself is Claude's own dialog, started from
+/* When this artifact is open in Claude Desktop: not installed yet => invite the person to install it;
+   already installed => tell them to open the installed app (the platform has no call to launch it). Shows once per session; the install itself is Claude's own dialog, started from
    the person's click (install.request() needs a click). Silent in browsers, on mobile and inside the
    installed app. */
 (async()=>{
@@ -3385,7 +3385,8 @@ function welcomeMap(){const mac=/Mac|iPhone|iPad|iPod/.test((navigator.userAgent
   const d=await claude.use("desktop").catch(()=>null);
   if(!d||d.fs||!d.install)return;                       // d.fs exists only inside the installed app
   const st=await d.install.state().catch(()=>"unavailable");
-  if(st!=="available")return;
+  if(st!=="available"&&st!=="installed")return;
+  const inst=st==="installed";                          // already installed: invite the person to use the app instead
   await new Promise(r=>setTimeout(r,900));
   if(document.querySelector(".aspi"))return;
   const zh=window.__ZH??/^zh/i.test(navigator.language||"");
@@ -3405,9 +3406,9 @@ function welcomeMap(){const mac=/Mac|iPhone|iPad|iPod/.test((navigator.userAgent
 .aspi .y{background:var(--ac);color:var(--on)}.aspi .n{background:var(--pill);color:var(--fg)}`;
   const m=document.createElement("div");m.className="aspi";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("data-no-i18n","");
   m.innerHTML=`<div class="b"><div class="ic">${icon}</div>
-    <h3>${esc(T(`Install ${name} as an app?`,`把「${name}」安装为 app？`))}</h3>
-    <p>${esc(T("It gets its own window and Dock icon, opens like any other app, and keeps working on your Claude plan.","装好后有自己的窗口和 Dock 图标，像普通 app 一样打开，继续用你的 Claude 套餐。"))}</p>
-    <div class="row"><button class="y">${esc(T("Install","安装"))}</button><button class="n">${esc(T("Not now","以后再说"))}</button></div></div>`;
+    <h3>${esc(inst?T(`${name} is installed on this computer`,`「${name}」已经安装在这台电脑上`):T(`Install ${name} as an app?`,`把「${name}」安装为 app？`))}</h3>
+    <p>${esc(inst?T("Open it from your Dock, Launchpad or Start menu to use it in its own window. You can also keep going here.","从 Dock、启动台或开始菜单打开它，就能在独立窗口里使用。也可以继续在这里用。"):T("It gets its own window and Dock icon, opens like any other app, and keeps working on your Claude plan.","装好后有自己的窗口和 Dock 图标，像普通 app 一样打开，继续用你的 Claude 套餐。"))}</p>
+    <div class="row">${inst?`<button class="n" autofocus>${esc(T("Got it","知道了"))}</button>`:`<button class="y">${esc(T("Install","安装"))}</button><button class="n">${esc(T("Not now","以后再说"))}</button>`}</div></div>`;
   const close=()=>{m.remove();st2.remove();try{sessionStorage.setItem("appstore.installAsked","1")}catch{}};
   m.addEventListener("click",async e=>{
     if(e.target===m||e.target.closest(".n"))return close();
@@ -3416,7 +3417,7 @@ function welcomeMap(){const mac=/Mac|iPhone|iPad|iPod/.test((navigator.userAgent
   });
   document.addEventListener("keydown",function k(e){if(e.key==="Escape"&&m.isConnected){close();document.removeEventListener("keydown",k)}});
   document.head?document.head.appendChild(st2):document.body.appendChild(st2);document.body.appendChild(m);
-  m.querySelector(".y").focus();
+  (m.querySelector(".y")||m.querySelector(".n")).focus();
 })();
 /*END_INSTALL_PROMPT*/
 </script>
