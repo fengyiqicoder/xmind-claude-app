@@ -1,0 +1,13 @@
+import {launch,open,sleep,topicBox} from './h.mjs';
+const b=await launch();const {p,errs}=await open(b,{name:'dbg5',width:1280,height:860});
+await p.evaluate(async()=>{await quickNew();finishEdit()});
+await p.evaluate(()=>startPresent());await sleep(500);
+console.log(await p.evaluate(()=>{const r=pNext.getBoundingClientRect();const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {r:[r.left,r.top,r.width],hit:e.id||e.tagName,i:presenting.i}}));
+await p.click('#pNext');await sleep(200);console.log(await p.evaluate(()=>({i:presenting.i,dim:!!dimOthers})));
+await p.evaluate(()=>stopPresent());
+await p.evaluate(()=>{commit(()=>{M.floats=[Object.assign(N('Float A'),{fx:300,fy:260})]})});await sleep(100);
+const ref=await p.evaluate(()=>G.get(M.root.children[0].id).x);const g0x=await p.evaluate(()=>G.get(M.floats[0].id).x);const vk=await p.evaluate(()=>V.k);const fg=await topicBox(p,'Float A');
+console.log({ref,g0x,vk,fg});
+await p.mouse.move(fg.x,fg.y);await p.mouse.down();await p.mouse.move(fg.x+6,fg.y+6,{steps:2});await p.mouse.move(fg.x+(ref+2-g0x)*vk,fg.y+40,{steps:6});await sleep(60);
+console.log(await p.evaluate(()=>({drag:!!drag,fl:!!drag?.float,tgt:drag?.tgt,glh:drag?.glh,fx:M.floats[0].fx,gx:G.get(M.floats[0].id).x})));
+await p.mouse.up();console.log(errs);await b.close();

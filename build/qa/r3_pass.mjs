@@ -1,0 +1,12 @@
+import {launch,open,sleep,topicBox} from './h.mjs';
+const b=await launch();const {p}=await open(b,{locale:'zh-CN',name:'r3pass',height:900});
+const k=async c=>{await p.keyboard.press(c);await sleep(150)};
+await k('Meta+n');await sleep(400);await k('Enter');
+const id=await p.evaluate(()=>M.root.children[0].id);const bb=await topicBox(p,id);await p.mouse.click(bb.x,bb.y);await k('Tab');await p.keyboard.type('子');await k('Enter');
+await p.screenshot({path:'../r3p_top.png',clip:{x:0,y:0,width:1280,height:60}});
+if(await p.evaluate(()=>inspHidden()))await p.click('#bInsp');await p.locator('#ftabs button').nth(0).click();await sleep(200);
+await p.evaluate(()=>{document.querySelectorAll('#insp *').forEach(e=>{if(e.scrollHeight>e.clientHeight+20)e.scrollTop=9999})});await sleep(150);
+await p.screenshot({path:'../r3p_stylebottom.png',clip:{x:980,y:50,width:300,height:850}});
+await k('Meta+Shift+m');await sleep(400);await p.screenshot({path:'../r3p_outline.png'});
+console.log(await p.evaluate(()=>[...document.querySelectorAll('#bar button')].filter(e=>e.offsetParent).map(e=>(e.id||'')+':'+(e.title||e.textContent.trim()).slice(0,20))));
+await b.close();

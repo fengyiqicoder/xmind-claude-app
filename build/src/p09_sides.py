@@ -1,0 +1,6 @@
+from lib import *
+s=load()
+s=rep(s,'m.root=await conv(sh.rootTopic,true);m.floats=floats;m.images=imgs;m.layout=LAYOUT_IN(sh.rootTopic.structureClass);','''m.root=await conv(sh.rootTopic,true);m.floats=floats;m.images=imgs;m.layout=LAYOUT_IN(sh.rootTopic.structureClass);
+      if(sh.rootTopic.structureClass==="org.xmind.ui.map.unbalanced"&&Array.isArray(sh.rootTopic.extensions)){const ex=sh.rootTopic.extensions.find(x=>x&&x.provider==="org.xmind.ui.map.unbalanced");const rn=+(Array.isArray(ex?.content)?ex.content.find(c=>c&&c.name==="right-number")?.content:NaN);if(Number.isInteger(rn)&&rn>=0&&rn<=m.root.children.length&&m.root.children.length>1)m.root.children.forEach((c,i)=>{c.side=i<rn?"right":"left"})}''')
+s=rep(s,'        if(Array.isArray(X.extensions))t.extensions=[...(t.extensions||[]),...X.extensions];','''        if(Array.isArray(X.extensions)){let ex=X.extensions;if(isRoot&&m.layout==="map"&&n.children.length&&n.children.every(c=>c.side)){const k=n.children.filter(c=>c.side==="right").length;if(n.children.every((c,i)=>(i<k)===(c.side==="right")))ex=ex.map(x=>x&&x.provider==="org.xmind.ui.map.unbalanced"?{...x,content:[{name:"right-number",content:String(k)}]}:x)}t.extensions=[...(t.extensions||[]),...ex]}''')
+save(s)

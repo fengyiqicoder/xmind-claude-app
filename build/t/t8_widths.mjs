@@ -1,0 +1,13 @@
+// Home, template sheet, Create with AI, editor with floating toolbar: widths x light/dark x en/zh
+import {launch,open,ok,done,S,sleep} from './h.mjs';
+const b=await launch();
+const audit=p=>p.evaluate(()=>{const out=[];for(const el of document.querySelectorAll('button,input,select,textarea:not(#editor),a')){const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;let hid=false;for(let e=el;e;e=e.parentElement){if(e.hidden||getComputedStyle(e).display==='none'||getComputedStyle(e).visibility==='hidden'||e.inert)hid=true}if(hid)continue;let clip=false;for(let e=el.parentElement;e;e=e.parentElement){const cs=getComputedStyle(e);if(/auto|scroll|hidden/.test(cs.overflowY+cs.overflowX)){const q=e.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;if(cx<q.left||cx>q.right||cy<q.top||cy>q.bottom)clip=true}}if(clip)continue;if(r.bottom<0||r.top>innerHeight)continue;if(r.right>innerWidth+1||r.left<-1){out.push('offscreen:'+(el.id||el.textContent).slice(0,20));continue}const t=document.elementFromPoint(Math.min(innerWidth-1,r.left+r.width/2),Math.min(innerHeight-1,Math.max(0,r.top+r.height/2)));if(t&&t!==el&&!el.contains(t)&&!t.contains(el)&&!t.closest('#tplbody,#maplist,#ibody'))out.push('covered:'+(el.id||el.className||el.title||el.textContent).toString().trim().slice(0,24)+' by '+(t.id||t.className?.baseVal||t.className))}return {bad:out,sw:document.scrollingElement.scrollWidth,iw:innerWidth}});
+for(const loc of ['en-US','zh-CN'])for(const w of [1280,900,600,400])for(const dark of [false,true]){
+  const {p,errs,ctx}=await open(b,{name:'w8',width:w,height:Math.max(700,Math.round(w*.72)),dark,locale:loc,keepHome:true});const tag=`${loc} ${w} ${dark?'dark':'light'}`;
+  let r=await audit(p);ok(r.sw<=r.iw+1&&!r.bad.length,`${tag} home: `+r.bad.slice(0,4).join(', ')+` ${r.sw}/${r.iw}`);
+  await p.evaluate(()=>openTplSheet());await sleep(150);r=await audit(p);ok(r.sw<=r.iw+1&&!r.bad.filter(x=>!/#tplbody/.test(x)).length,`${tag} templates: `+r.bad.slice(0,4).join(', '));await p.evaluate(()=>closeTplSheet());
+  await p.evaluate(()=>openGen());await sleep(80);r=await audit(p);ok(!r.bad.length,`${tag} create with AI: `+r.bad.slice(0,4).join(', '));await p.evaluate(()=>closeGen());
+  await p.evaluate(()=>{openFromHome(maps.find(m=>m.title===tz("Welcome","欢迎")).id);setSel(M.root.children[1].id)});await sleep(150);r=await audit(p);ok(r.sw<=r.iw+1&&!r.bad.filter(x=>!/by (n|n sel)$/.test(x)).length,`${tag} editor: `+r.bad.slice(0,4).join(', '));
+  if(w===1280&&!dark)await p.screenshot({path:`${S}/shots/b0/ed_${loc}.png`});
+  ok(!errs.length,`${tag} no errors`);await ctx.close()}
+await b.close();done('widths');
