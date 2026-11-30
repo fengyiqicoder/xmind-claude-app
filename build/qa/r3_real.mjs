@@ -63,7 +63,7 @@ const stab=async n=>{await p.locator('#sheet button',{hasText:new RegExp('^'+n+'
 await stab(L('General','常规'));
 await p.selectOption('#settbfx',{index:1});await sleep(100);ok(await p.evaluate(()=>[...document.body.classList].some(c=>/tbfx/.test(c))),T('Toolbar Button Effect applies'));
 const sp0=await p.evaluate(()=>document.getElementById('editor').spellcheck);await p.click('#setspell');await sleep(100);ok(await p.evaluate(s=>document.getElementById('editor').spellcheck!==s,sp0),T('Spell Check toggles the editor'));await p.click('#setspell');
-const dis=await p.evaluate(()=>[...document.querySelectorAll('#sheetin input[disabled]')].map(i=>i.closest('label')?.innerText.replace(/\n/g,' ')+' || title='+(i.closest('label')?.title||'')));ok(dis.length===1,T('only Quick Entry at Login disabled (Usage Statistics removed): '+JSON.stringify(dis).slice(0,240)));
+const dis=await p.evaluate(()=>[...document.querySelectorAll('#sheetin input[disabled]')].map(i=>i.closest('label')?.innerText.replace(/\n/g,' ')+' || title='+(i.closest('label')?.title||'')));ok(dis.length===0,T('nothing disabled in Settings › General: '+JSON.stringify(dis).slice(0,240)));
 await p.selectOption('#setweek',{index:2});await stab(L('Calendar','日历'));const firstDay=await p.evaluate(()=>document.querySelector('.calgrid b')?.textContent);ok(firstDay===L('Sun','日'),T('Week Starts On=Sunday shows in calendar: '+firstDay));
 // calendar real clicks
 await p.selectOption('#calbase',{index:1});await sleep(100);const wd=await p.evaluate(()=>JSON.stringify(store.get('cal')));ok(/true/.test(wd),T('base calendar sets working days '+wd.slice(0,80)));

@@ -98,7 +98,7 @@ Users: many / few. Frequency: frequent / occasional. Evidence: D = on the defaul
 | Toolbar | Callout | 标注 | Centre toolbar | many | occasional | D | many+occasional | **CODE** | same order, icons only |
 | Toolbar | Label | 标签 | Centre toolbar | many | occasional | D | many+occasional | **CODE** | same order, icons only |
 | Toolbar | To-Do | 待办事项 | Centre toolbar | many | occasional | D, PRO | many+occasional | **CODE** | free here; same order, icons only |
-| Toolbar | + ▾ (Note, To-Do, Link ▸, Attachment, Audio Note, Sticker, Illustration, Local Image, Equation) | + ▾ | Centre toolbar, last | many | occasional | D | many+occasional | **CODE** | menu in Xmind's order; Attachment = LOCAL note (see below) |
+| Toolbar | + ▾ (Note, To-Do, Link ▸, Attachment, Audio Note, Sticker, Illustration, Local Image, Equation) | + ▾ | Centre toolbar, last | many | occasional | D | many+occasional | **CODE** | menu in Xmind's order; Attachment = CODE (see below) |
 | Toolbar | Marker / Sticker / Illustration panel (smiley) | 标记 | Top right | many | frequent | D, P | many+frequent | **CODE (P)** |  |
 | Toolbar | Format panel toggle | 格式面板 | Top right | many | frequent | D, P | many+frequent | **CODE (P)** |  |
 | Toolbar | Upgrade pill | 升级 | Top right (free plan) | many | occasional | D | many+occasional | **AI** | replaced by the AI button: chat with Claude about this map (Cmd/Ctrl+J), panel beside the map |
@@ -152,7 +152,7 @@ Users: many / few. Frequency: frequent / occasional. Evidence: D = on the defaul
 | Insert menu | Note / Label / Link | 笔记 / 标签 / 链接 | Insert | many | frequent | T1 | many+frequent | **CODE** |  |
 | Insert menu | To-Do | 待办事项 | Insert | many | occasional | PRO | many+occasional | **CODE** |  |
 | Insert menu | Task | 任务 | Insert | few | occasional | PRO | few+occasional | **AI** | Claude adds a to-do and date / owner labels (no date fields in the model) |
-| Insert menu | Attachment | 附件 | Insert | few | occasional | PRO | few+occasional | **LOCAL** | attachments inside .xmind files are kept and saved back; new ones: use a link or note (explained) |
+| Insert menu | Attachment | 附件 | Insert | few | occasional | PRO | few+occasional | **CODE (X)** | pick a file (Insert › Attachment, topic menu › Insert, + ▾) or drop it on a topic; kept with the map on this computer; paperclip on the topic opens (saves) or removes it; one undo step; 10 MB limit (Xmind's own); .xmind: resources/<file> + the topic's "xap:resources/" link, read both ways |
 | Insert menu | Audio Note | 语音备注 | Insert | few | occasional | PRO | few+occasional | **LOCAL** | dictation into the note where the platform offers dictation |
 | Insert menu | Marker / Sticker / Illustration / Local Image | 标记 / 贴纸 / 插画 / 本地图片 | Insert | many | occasional | P | many+occasional | **CODE (P)** | stickers and illustrations are our own (emoji pictures), Xmind's artwork is not copied |
 | Insert menu | Equation | 方程 | Insert | few | occasional | PRO | few+occasional | **CODE** | LaTeX via MathJax, already hand-built |
@@ -213,7 +213,8 @@ Users: many / few. Frequency: frequent / occasional. Evidence: D = on the defaul
 | Settings | General: Toolbar Button Effect (Glass / Blur) | 工具栏按钮效果 | Xmind › Settings (Cmd+,) | few | occasional | P | few+occasional | **CODE (P)** | top bar and status bar look |
 | Settings | General: Week Starts On | 一周开始于 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **CODE** | calendar grid |
 | Settings | General: Check Spelling While Typing | 键入时检查拼写 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **CODE** | topic editor, notes, AI boxes |
-| Settings | General: Launch Quick Entry at Login | 进入系统后启动快捷输入 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **NO** | shown off and disabled: a web app can't start with the computer (Quick Entry itself is in the app menu) |
+| Settings | General: Launch Quick Entry at Login | 进入系统后启动快捷输入 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **REMOVED** | a web app can't start with the computer (non-network); Quick Entry itself stays in the app menu |
+| Window menu | Minimize / Bring All to Front | 最小化 / 前置全部窗口 | Window | few | occasional |  | few+occasional | **REMOVED** | the page can't minimize or reorder system windows (non-network) |
 | Settings | General: Send Usage Statistics | 自动发送使用统计 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **REMOVED** | sending usage statistics needs a server; nothing is sent |
 | Settings | Editor: Default Zoom | 默认缩放级别 | Xmind › Settings (Cmd+,) | few | occasional | P | few+occasional | **CODE (P)** | Fit Map or 50–200% when a map opens |
 | Settings | Editor: Use Last Skeleton and Color Theme | 使用上次的骨架和配色方案 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **CODE** | new blank maps take the last structure, theme and palette |
@@ -224,7 +225,7 @@ Users: many / few. Frequency: frequent / occasional. Evidence: D = on the defaul
 | Settings | Share: Email | 分享：邮箱 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **LOCAL** | mail app |
 | Settings | Share: Evernote | 分享：印象笔记 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **REMOVED** | needs an online Evernote account; Settings › Share keeps Email (opens your own mail app) |
 | Settings | Shortcuts: filter, search, Reset All, editable keys | 快捷键：筛选 / 搜索 / 全部重设 / 可编辑按键 | Xmind › Settings (Cmd+,) | few | occasional |  | few+occasional | **CODE** | rebinding works on the next key press, is saved, detects conflicts, and menus show the new key |
-| Window menu | Window menu: Minimize, Zoom, Bring All to Front, Home, open files | 窗口 | Menu bar, between View and Help | few | occasional |  | few+occasional | **CODE** | Minimize shown disabled (the window's own button does it) |
+| Window menu | Window menu: Zoom, Home, open files | 窗口 | Menu bar, between View and Help | few | occasional |  | few+occasional | **CODE** | Zoom toggles full screen; the list switches between open files; Minimize and Bring All to Front removed (row above) |
 | Home | Menu button (browser tab only) | 菜单 | Home header (Xmind keeps the system menu bar) | few | occasional |  | few+occasional | **CODE** | in a browser tab Home covers the in-window menu bar, so a ☰ opens the same menus; hidden in the installed Mac app |
 | Cloud | Share links, collaboration, comments, presence | 分享链接 / 协作 | account / cloud | few | occasional |  | few+occasional | **REMOVED** | need a server and other people |
 | Cloud | Xmind Cloud sync / All Maps | 云同步 | account / cloud | few | occasional |  | few+occasional | **LOCAL** | local library in IndexedDB + real .xmind files |
@@ -237,14 +238,14 @@ Users: many / few. Frequency: frequent / occasional. Evidence: D = on the defaul
 | many+frequent | 35 | 35 | 0 | 0 | 0 | 0 | 0 |
 | many+occasional | 41 | 36 | 2 | 1 | 0 | 2 | 0 |
 | few+frequent | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| few+occasional | 73 | 53 | 5 | 10 | 1 | 4 | 0 |
-| **Total** | 149 | 124 | 7 | 11 | 1 | 6 | 0 |
+| few+occasional | 74 | 54 | 5 | 9 | 0 | 6 | 0 |
+| **Total** | 150 | 125 | 7 | 10 | 0 | 8 | 0 |
 
 Many + frequent controls are all code. Most occasional and few-user controls are code too, because they were hand-built before the rule changed (kept, per the rule) or pass the filter (pickers you must see, continuous manipulation, exact file output, live modes). Work done after the rule went to AI (Task, Unify Sibling Topic Length, Customize Style, Map Refine, Reorganize) or to a local equivalent (Gantt Chart, Navigation Panel, Attachment, Audio Note, File Cache, Share, Set File Password).
 
 ## 9. Gaps and limits
 
-- GAP count is 0. Networked controls are REMOVED from the interface (owner rule 2026-11-30, p24): Upgrade, Help › Sign In, Help › News, Help › Feedback, Settings › General › Send Usage Statistics, Settings › Share › Evernote, share links / collaboration. The one NO left is Launch Quick Entry at Login: shown off and disabled because a web app can't start with the computer (not a network reason; left for the owner to decide).
+- GAP count is 0. Networked controls are REMOVED from the interface (owner rule 2026-11-30, p24): Upgrade, Help › Sign In, Help › News, Help › Feedback, Settings › General › Send Usage Statistics, Settings › Share › Evernote, share links / collaboration. Controls that cannot work for a non-network reason are removed too (owner rule 2026-11-30, p25): Launch Quick Entry at Login, Window › Minimize, Window › Bring All to Front. Nothing is shown disabled.
 - Stated limits: Set File Password writes an encrypted copy in our own format (AES-256-GCM with a PBKDF2 key); only this app opens it, and the dialog says Xmind can't. Free-position offsets, end arrows, notes-under-topic and the other new display options live in this app's storage and backups but are not written into .xmind files. Palettes, fonts, stickers and illustrations are our own, not Xmind's artwork.
 - Not verified in the real installed window: the native Mac menu bar (tested with a stubbed desktop API only).
 
@@ -328,3 +329,7 @@ Re-tested with real mouse and keyboard in both setups (Mac ⌘ / en-US / light a
 Not quadrant one, also re-checked: Balanced Map / Compact Map switches (one undo step, undo and redo exact after the fix, reload); Color row and CJK Font on the Canvas tab; Tag markers (7 dots, first group, multi-selection, kept in the .xmind round trip); Settings › General (Toolbar Button Effect, Week Starts On, Spell Check; Launch Quick Entry and Usage Statistics disabled, with the reason shown); Settings › Editor (Default Zoom, Use Last Skeleton and Color Theme, Default CJK Font, Show Floating Toolbar now an Always / Never drop-down); Settings › Calendar (base calendar, working days, exceptions in the month grid); Settings › Shortcuts (search with IME, conflicts, rebinding, menus show the new key, kept after reload, Reset All, poisoned stored bindings); Pitch (⌥⌘P, arrows, Shift+arrows, Space, A, Esc, full screen, 1,001-topic map, dimmed topics restored). Fixed in p22: a rebound command still answered to its old key when File › New… shared it (⇧⌘N); bare keys (Tab, letters) can no longer be bound, and are dropped from stored bindings.
 
 QA p23 (2026-11-30): the Canvas tab now shows exactly Xmind's sections in Xmind's order (structure card, Color Theme, Background Color, Global Font, Branch Line Width, Colored Branch + Color, Map Style, Topic Display, Relationship, Advanced Options, CJK Font, Customize Style). Nothing was removed: the map-wide branch line shape moved to Style › Branch for the central topic, Spacing to Advanced Options, the dot grid to Settings › Editor (already there). Balanced Map off is saved in .xmind as Xmind's unbalanced map (right-number = all main topics) and read back; an invalid Calendar exception date now says so. Branch line shapes (map-wide and per topic) are still not written into .xmind (stated limit).
+
+**Rule (owner, 2026-11-30, followed from now on):** a control that cannot work — for a network reason or any other — is removed from the interface (a FEATURES.md row marked REMOVED keeps the inventory at 100%), unless the owner asks for it to be built; nothing is ever shown disabled. Context-dependent disabling (e.g. Group Floating Topics into Zone with no floating topic selected) stays, as in Xmind. p25: Insert › Attachment is now built (CODE).
+
+**.xmind files and the real Xmind (p26, after the maintainer's check in Xmind 26.05):** a file saved here declares Xmind's current structure (metadata.json: dataStructureVersion 3, layoutEngineVersion 5, creator "Xmind AI Alt"), gets a new sheet revisionId on every save and a Thumbnails/thumbnail.png, so Xmind no longer warns "created with an older version". A file that came from Xmind keeps its own metadata values and its sheet fields (theme, zones, arrangeableLayerOrder, root extensions, titleUnedited…) on re-save; revisionId and the thumbnail are renewed, as Xmind does. Fixture test: a genuine Xmind 26.05 file opened, edited, saved and reopened (qa/q10_realxmind.mjs).

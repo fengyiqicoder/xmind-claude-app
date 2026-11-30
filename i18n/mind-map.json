@@ -957,9 +957,7 @@
   "OK": "确定",
   "New Blank Map": "快速新建",
   "Window": "窗口",
-  "Minimize": "最小化",
   "Zoom": "缩放",
-  "Bring All to Front": "前置全部窗口",
   "Tag": "标签",
   "Balanced Map": "平衡导图",
   "Rainbow colors": "彩虹分支颜色",
@@ -985,9 +983,6 @@
   "Sunday": "周日",
   "Saturday": "周六",
   "Check Spelling While Typing": "键入时检查拼写",
-  "Launch Quick Entry at Login": "进入系统后启动快捷输入",
-  "A web app can't start when your computer starts.": "网页应用无法随电脑启动。",
-  "A web app can't start when your computer starts. Use Xmind AI Alt › Open Quick Entry.": "网页应用无法随电脑启动。请用 Xmind AI 替代 › 打开快捷输入。",
   "Default Zoom": "默认缩放级别",
   "Use Last Skeleton and Color Theme": "使用上次的骨架和配色方案",
   "Always Show Smart Guides": "始终显示智能辅助线",
@@ -1012,7 +1007,9 @@
   "Click, then press the new keys. Backspace removes the key, Esc cancels.": "点击后按下新的按键。Backspace 删除按键，Esc 取消。",
   "Always": "始终",
   "Never": "从不",
-  "Shortcuts need ⌘/Ctrl, ⌥/Alt or a function key, so typing and topic keys keep working.": "快捷键需要包含 ⌘/Ctrl、⌥/Alt 或功能键，这样打字和主题按键才不会受影响。"
+  "Shortcuts need ⌘/Ctrl, ⌥/Alt or a function key, so typing and topic keys keep working.": "快捷键需要包含 ⌘/Ctrl、⌥/Alt 或功能键，这样打字和主题按键才不会受影响。",
+  "Attachment size limit: 10MB": "附件大小限制：10MB",
+  "Insert Attachment Failed": "插入附件失败"
  },
  "patterns": [
   [

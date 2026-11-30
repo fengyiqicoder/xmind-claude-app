@@ -23,13 +23,13 @@ await p.evaluate(()=>openLink("xmind:#t-budget"));ok(await p.evaluate(()=>BY.get
 const save=async name=>{await p.evaluate(()=>{window.__saved=[]});await p.keyboard.press('Escape');await p.evaluate(()=>stage.focus());await p.keyboard.press('Meta+s');await p.waitForFunction(()=>window.__saved.length>0,null,{timeout:8000});const s=await p.evaluate(()=>window.__saved[0]);fs.writeFileSync(`${S}/samples/${name}`,Buffer.from(s.b64,'base64'));return s.filename};
 await p.evaluate(()=>{for(const m of maps)walkAll(m,x=>{if(x.text==="Risks")x.collapsed=true})});
 let fn=await save('out1.xmind');ok(fn==="产品发布 Launch.xmind",'Cmd+S saves under the original name (Chinese kept): '+fn);
-let out=execSync(`python3 ${S}/t/cmp_xmind.py "${S}/samples/产品发布 Launch.content.json" ${S}/samples/out1.xmind "/image/src,/mindmap:num,/style/id,/labels"`).toString();console.log(out);
+let out=execSync(`python3 ${S}/t/cmp_xmind.py "${S}/samples/产品发布 Launch.content.json" ${S}/samples/out1.xmind "/image/src,/mindmap:num,/style/id,/labels,/revisionId"`).toString();console.log(out);
 ok(/DIFFS 0 /.test(out),'untouched round trip: content.json keeps every field');
 ok(/resources\/brief.pdf/.test(out),'attachment resource kept in the zip');
 // edit: rename, add topic, restyle, change theme; save; compare again
 await p.click('#sheets .st >> nth=0');await sleep(200);
 let g=await topicBox(p,'Budget');await p.mouse.click(g.x,g.y);await p.keyboard.type('预算 Budget');await p.keyboard.press('Enter');await p.keyboard.press('Tab');await p.keyboard.type('New child');await p.keyboard.press('Enter');
-fn=await save('out2.xmind');out=execSync(`python3 ${S}/t/cmp_xmind.py "${S}/samples/产品发布 Launch.content.json" ${S}/samples/out2.xmind "/image/src,/mindmap:num,/style/id,/labels"`).toString();console.log(out);
+fn=await save('out2.xmind');out=execSync(`python3 ${S}/t/cmp_xmind.py "${S}/samples/产品发布 Launch.content.json" ${S}/samples/out2.xmind "/image/src,/mindmap:num,/style/id,/labels,/revisionId"`).toString();console.log(out);
 const lines=out.split('\n').filter(l=>/^(LOST|ADDED|CHANGED|LEN)/.test(l));
 ok(lines.length===2&&lines.some(l=>l.includes("t-budget]/title"))&&lines.some(l=>l.startsWith("ADDED")&&l.includes("t-budget]/children")),'after an edit only the edit differs: '+lines.length);
 // re-open saved file in a fresh profile and compare the app model
