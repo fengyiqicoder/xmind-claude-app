@@ -13,7 +13,7 @@ The rule (owner, 2026-11-30): **100% layout; commonly used features run as code;
 | T3 | Make it look right and export | select topics › Format panel › Style (shape, fill, text, branch) · Canvas tab (structure, color theme) · File › Export › PNG / PDF | same panels and sections; every export in Xmind's list, all free |
 | T4 | Grow a topic with AI | select a topic › floating toolbar › Grow Ideas (扩展想法) › Auto / On Demand (needs Xmind sign-in + AI credits) | same place; Claude streams suggestions in as ghost topics; Enter keeps all, click to keep some, Esc discards; no sign-in |
 | T5 | Create a map from a topic or a document | Home › Create with AI (一键生成) (needs sign-in) | Home › Create with AI: prompt, pasted text or dropped file; the map streams in and lands as a new map |
-| T6 | Review / reorganize a map | Outliner (Shift+Cmd+M), fold branches, indent/outdent, Find & Replace, Show Branch Only | same; plus AI Chat (top-right AI, Cmd+J) and the command bar (Shift+Cmd+K) for anything else |
+| T6 | Review / reorganize a map | Outliner (Shift+Cmd+M), fold branches, indent/outdent, Find & Replace, Show Branch Only | same; plus AI Chat (top-right AI, Shift+Cmd+Y) and the command bar (Shift+Cmd+K) for anything else |
 
 ## 2. Screen parity (Rule 2)
 
@@ -21,7 +21,7 @@ The rule (owner, 2026-11-30): **100% layout; commonly used features run as code;
 |---|---|---|
 | Launch | Home window: sidebar (account row "登录", purple "一键生成", 最近 selected, 打开本地文件, 设置 at the bottom); main "最近" with a round search button top-right and a 4-column grid: dark "+ 新建导图" tile first, then one tile per file with its thumbnail and name | identical layout; the account slot is a local profile (initial avatar + name); thumbnails are real renders of the person's maps, kept in IndexedDB; first run seeds three of our own sample maps (Welcome, Weekend Trip Plan, Product Launch) |
 | New | "选取模板" sheet over Home: 全部 ▾ filter top right; sections 最近使用, 基本 (思维导图, 逻辑图, 括号图, 组织结构图 …, › to see all), 知识管理, 会议和计划, 学习和教育, 项目管理, 娱乐和生活, 分析和决策, 创造力; 取消 / 创建 | same sheet, sections and filter; our own template content; no PRO badges |
-| Editor top bar | Home icon, file title with "已编辑" under it; centre icons 联系 概要 外框 标注 标签 待办事项 "+ ▾"; right: smiley (marker panel), panel toggle, red 升级 pill | same; the upsell slot holds the AI button (chat with Claude about this map, Cmd+J); in a browser tab the menus sit in the window (Xmind's menu bar), in the installed Mac app they go to the system menu bar |
+| Editor top bar | Home icon, file title with "已编辑" under it; centre icons 联系 概要 外框 标注 标签 待办事项 "+ ▾"; right: smiley (marker panel), panel toggle, red 升级 pill | same; the upsell slot holds the AI button (chat with Claude about this map, Shift+Cmd+Y); in a browser tab the menus sit in the window (Xmind's menu bar), in the installed Mac app they go to the system menu bar |
 | Tab bar | none by default; View › Show Tab Bar (显示标签页栏) adds tabs of open files and + New Tab | same: off by default, View › Show Tab Bar / Settings turn it on; + and the Home icon then show Home inside the tab bar |
 | Canvas | map; selected topic: blue outline, floating toolbar above (扩展想法 ▾, 联系, 标记/贴纸, 图片, 笔记, 待办, 样式刷), round + beside (subtopic) and below (topic) | same |
 | Right panel | 样式 / 演说 / 画布 tabs; marker panel 标记 / 贴纸 / 插画 | same tabs and sections (see the inventory for the few not built) |
@@ -49,7 +49,7 @@ The rule (owner, 2026-11-30): **100% layout; commonly used features run as code;
 | Home › 一键生成 Create with AI (sign-in) | Home › Create with AI | prompt / pasted text / dropped .txt .md .docx .html; Structure and Detail options; Claude streams an outline and the map grows on the canvas with a Generating… bar and Stop (Esc); lands as a new map with Undo; failures and malformed / cut answers are explained, a cut JSON answer keeps what parsed |
 | Floating toolbar and right-click: 扩展想法 Grow Ideas ▾ Auto / On Demand, AI 工作分解 AI Work Breakdown ▾ Auto / On Demand | same places, same names | suggestions stream in as **ghost topics** (dimmed, dashed purple outline) attached to the topic, with a bar: Keep All (Enter), Discard (Esc), Try Again, a box to refine and retry; click ghosts to keep only some; keep is one undo step, discard leaves no trace; nothing is saved while suggestions are open |
 | (Xmind's guide also lists Explain, Map Refine, Reorganize) | More AI… menu on the topic: Turn into To-Dos, Summarize Branch, Rephrase, Translate ▸, Explain; canvas right-click: Map Refine, Reorganize | text changes show old → new in place (old text struck through above the topic) with the same bar; summaries / explanations preview in the bar and go into the note |
-| Xmind Agent panel beside the map | top-right AI button / Cmd+J: AI Chat panel beside the map, closed by default | knows the map and the selection; reads, answers and changes the map through `apply_operations`, `read_map`, `find_topics`; each request one undo step with a Revert |
+| Xmind Agent panel beside the map | top-right AI button / Shift+Cmd+Y: AI Chat panel beside the map, closed by default | knows the map and the selection; reads, answers and changes the map through `apply_operations`, `read_map`, `find_topics`; each request one undo step with a Revert |
 | — | Shift+Cmd+K command bar over the canvas (also the search button beside AI) | finds built commands first; anything else goes to Claude; a one-line chip shows the change computed from a diff (added / moved / renamed / edited …) with Undo; "nothing on the map changed" contradicts a fake "done"; failures show Try Again |
 | controls marked AI in the inventory (Task, Unify Sibling Topic Length, Customize Style, Map Refine, Reorganize) | the same control in the same place | runs a prepared request through the same tools: one undo step, verified chip, honest message when Claude is unavailable |
 
@@ -72,7 +72,7 @@ Naming: Xmind calls these "Create with AI / 一键生成", "Grow Ideas / 扩展�
 
 ## 6. Shortcuts
 
-Xmind's default bindings (read from the app) are used, including Home Shift+Cmd+H, To-Do Option+Cmd+T, Underline Cmd+U, bigger/smaller text Shift+Cmd+. / ,, quick styles Shift+Option+1/2/3/0, Bring to Front / Send to Back Option+Cmd+↑/↓, Map/Outliner Shift+Cmd+M, previous/next sheet Shift+Cmd+[ / ], Ctrl+Tab between tabs, Cmd+T new tab, Cmd+W close (in a browser tab the browser keeps Cmd+T / Cmd+W), Redo Ctrl+Y on Windows, Insert = subtopic, Keep Text Only Shift+Cmd+-. Link is **Cmd/Ctrl+K**, exactly as in Xmind. Two additions, shown in Help and Settings › Shortcuts: **Shift+Cmd/Ctrl+K** opens the AI command bar (also the search button next to AI in the top bar) and **Cmd/Ctrl+J** opens AI Chat (both unused in Xmind). Every Cmd shortcut is Ctrl on Windows and labels follow the platform.
+Xmind's default bindings (read from the app) are used, including Home Shift+Cmd+H, To-Do Option+Cmd+T, Underline Cmd+U, bigger/smaller text Shift+Cmd+. / ,, quick styles Shift+Option+1/2/3/0, Bring to Front / Send to Back Option+Cmd+↑/↓, Map/Outliner Shift+Cmd+M, previous/next sheet Shift+Cmd+[ / ], Ctrl+Tab between tabs, Cmd+T new tab, Cmd+W close (in a browser tab the browser keeps Cmd+T / Cmd+W), Redo Ctrl+Y on Windows, Insert = subtopic, Keep Text Only Shift+Cmd+-. Link is **Cmd/Ctrl+K**, exactly as in Xmind. Two additions, shown in Help and Settings › Shortcuts: **Shift+Cmd/Ctrl+K** opens the AI command bar (also the search button next to AI in the top bar) and **Shift+Cmd/Ctrl+Y** opens AI Chat (both unused in Xmind; re-check 2026-12-02 moved AI Chat off Cmd+J, which is the browser's Downloads key on Windows). Every Cmd shortcut is Ctrl on Windows and labels follow the platform.
 
 ## 7. Control inventory
 
@@ -101,7 +101,7 @@ Users: many / few. Frequency: frequent / occasional. Evidence: D = on the defaul
 | Toolbar | + ▾ (Note, To-Do, Link ▸, Attachment, Audio Note, Sticker, Illustration, Local Image, Equation) | + ▾ | Centre toolbar, last | many | occasional | D | many+occasional | **CODE** | menu in Xmind's order; Attachment = CODE (see below) |
 | Toolbar | Marker / Sticker / Illustration panel (smiley) | 标记 | Top right | many | frequent | D, P | many+frequent | **CODE (P)** |  |
 | Toolbar | Format panel toggle | 格式面板 | Top right | many | frequent | D, P | many+frequent | **CODE (P)** |  |
-| Toolbar | Upgrade pill | 升级 | Top right (free plan) | many | occasional | D | many+occasional | **AI** | replaced by the AI button: chat with Claude about this map (Cmd/Ctrl+J), panel beside the map |
+| Toolbar | Upgrade pill | 升级 | Top right (free plan) | many | occasional | D | many+occasional | **AI** | replaced by the AI button: chat with Claude about this map (Shift+Cmd/Ctrl+Y), panel beside the map |
 | Toolbar | Home button + file title (rename) | 主页 / 文件名 | Top left | many | frequent | D | many+frequent | **CODE** |  |
 | Floating toolbar | Grow Ideas ▾ (Auto / On Demand) | 扩展想法 | Above the selected topic; topic right-click | many | occasional | D, T4 | many+occasional | **AI** | Claude streams ghost subtopics; keep all (Enter), keep some (click), discard (Esc), try again; one undo step |
 | Floating toolbar | AI Work Breakdown ▾ (Auto / On Demand) | AI 工作分解 | Grow Ideas ▾; topic right-click | few | occasional | T4 | few+occasional | **AI** | same review flow; On Demand sends the typed hint |
@@ -333,3 +333,129 @@ QA p23 (2026-11-30): the Canvas tab now shows exactly Xmind's sections in Xmind'
 **Rule (owner, 2026-11-30, followed from now on):** a control that cannot work — for a network reason or any other — is removed from the interface (a FEATURES.md row marked REMOVED keeps the inventory at 100%), unless the owner asks for it to be built; nothing is ever shown disabled. Context-dependent disabling (e.g. Group Floating Topics into Zone with no floating topic selected) stays, as in Xmind. p25: Insert › Attachment is now built (CODE).
 
 **.xmind files and the real Xmind (p26, after the maintainer's check in Xmind 26.05):** a file saved here declares Xmind's current structure (metadata.json: dataStructureVersion 3, layoutEngineVersion 5, creator "Xmind AI Alt"), gets a new sheet revisionId on every save and a Thumbnails/thumbnail.png, so Xmind no longer warns "created with an older version". A file that came from Xmind keeps its own metadata values and its sheet fields (theme, zones, arrangeableLayerOrder, root extensions, titleUnedited…) on re-save; revisionId and the thumbnail are renewed, as Xmind does. Fixture test: a genuine Xmind 26.05 file opened, edited, saved and reopened (qa/q10_realxmind.mjs).
+
+## Re-check 2026-12-02 (independent, against the real Xmind screenshots and Xmind's own shortcut table)
+
+Sources: `research/alt-src/xmind/src/` (identical to `scratchpad/alt-xmind/src/`) rebuilt the shipped file byte for byte before any change; the fixes are one new patch, `src/p27_recheck.py`, plus five new Chinese strings in `data/i18n/mind-map.json`. Own suites, scripts and results: `research/alt-src/xmind/recheck/`. Plain review screenshots: `research/alt-src/xmind/review/`.
+
+**Ask Claude shortcut:** Shift+Cmd+Y / Ctrl+Shift+Y (the owner's first candidate). It is not in Xmind's shortcut table (77 bindings read from the installed app), nor a Chrome/Safari/macOS default; only Microsoft Edge uses Ctrl+Shift+Y (Collections), which does not apply inside Claude. Cmd/Ctrl+J no longer opens the chat (Ctrl+J is the browser's Downloads key on Windows). Every Xmind binding a browser can receive keeps Xmind's meaning (table test f11, Mac and Windows: 60/60 each).
+
+### Found and fixed
+
+| Sev | Problem | Fix |
+|---|---|---|
+| P0 | Typing a title right after adding a boundary renamed the central topic when the panel showed another tab (Marker, Map, Pitch, AI): the title field wasn't there, the topic editor stayed armed and the Space in the title selected the central topic | adding a boundary (and Space/F2 on one) opens Style with the title field focused; selecting an object disarms the topic editor |
+| P1 | The floating toolbar above a selected topic covered the topic above it (select Main Topic 2 and Main Topic 1 disappears; clicking it started Relationship mode) | toolbar goes above, else below, and hides when both would cover another topic |
+| P1 | Menu shortcuts did nothing while a topic's text was being edited (Cmd+S, Shift+Cmd+S, Cmd+O, Cmd+P, Cmd+Alt+N, Cmd+Alt+F, Cmd+F, Shift+Cmd+M) | the text is committed and the command runs, as in Xmind |
+| P1 | Shift+Arrow moved the selection instead of extending it (Xmind: selectionNavigate…WithShift) | extends the selection |
+| P1 | Shift+Cmd+, (Xmind: Decrease Font Size) opened Settings | only Cmd+, opens Settings |
+| P1 | AI Chat on Cmd+J (owner rule: free key, first candidate Shift+Cmd+Y) | Shift+Cmd+Y everywhere (handler, menu, help, Settings › Shortcuts, tooltips, Welcome map) |
+| P1 | PNG / JPEG / SVG / PDF export cut off a boundary's title on the outermost branch (bounding box ignored boundaries) | boundaries and their title tab are inside the bounding box |
+| P2 | Default view: canvas turned dark with the system; Xmind keeps the default theme's white canvas in dark appearance (reference 02-05), outline view too | the Auto theme is the light map theme everywhere; dark canvases remain as themes (Midnight …) |
+| P2 | Default view: balanced map ran 3 above 4 on the left; Xmind runs clockwise (4 top-left, 3 bottom-left) | clockwise; Up/Down, Alt+Up/Down and drag-reorder on the left follow the screen |
+| P2 | Quick New opened the central topic in text editing; Xmind only selects it | selected only |
+| P2 | New topics were empty and vanished on Esc or a second Tab, so Tab Tab Tab could not build a skeleton | Xmind's default titles (Main Topic 5 / Subtopic 1 / Floating Topic / Topic; 分支主题 5 / 细分主题 1 / 自由主题 / 主题), selected so typing replaces them |
+| P2 | Window › Zoom left an unhandled rejection where full screen is refused | handled with a message |
+| P3 | Create with AI footnote mentioned the vendor's sign-in | reworded |
+
+### Checks run on the final build (all real mouse / keyboard, CDP IME for Chinese)
+
+| Suite | What | Result |
+|---|---|---|
+| f1 / f1b / f1d / f1e | Tab / Enter / Shift+Enter / Cmd+Enter / Delete / Cmd+Delete, type-to-replace, Space, F2, Esc, IME (Enter during composition), arrows, Shift+arrows, Cmd/Shift-click, collapse, Alt+arrows, duplicate, copy/paste, floating topic, relationship, boundary, summary, note, label, link, to-do, centre, zoom, outliner, ZEN, find, new sheet; shortcuts while editing; clockwise layout, left-side keys and drag with drop indicator | 41 + 6 + 21 + 19 pass (Windows Ctrl run of f1: 39 / 41; the two misses are Ctrl+C / Ctrl+V clipboard events that headless Chrome on a Mac does not produce) |
+| f2 | every structure from the Map tab picker (14) in en/light and zh/dark: content kept, no overlapping topics, themes, undo to start | pass |
+| f3 | widths 1480/1280/1100/920/760/600/400 × en/zh × light/dark × home/editor/editor without panel/outline: no page scroll, no toolbar scroll box, nothing clipped or covered | pass (one P3: the selected topic's + handle can sit outside the canvas at 920) |
+| f4 | networked / vendor words in every screen, panel, settings tab, palette, menu (crawled), en and zh; no upgrade promo on a new map | pass |
+| f5 | crawl of every menu, submenu and context menu (318 leaf items en, same zh), each leaf clicked on a fresh page | final build: 0 dead, 0 errors in en and zh (first run found Window › Zoom's unhandled error, fixed) |
+| f6 + cmp.py | .xmind open by picker and drag (modern JSON, legacy XML, a file written by the real Xmind 26.05), save, edit+save, deep compare: topics, ids, markers, notes, labels, links, topic links, images, attachments, boundaries, summaries, callout, numbering, folded, floating + position, relationships, structures, unknown topic/sheet fields, Xmind's own extra keys (revisionId, arrangeableLayerOrder, zones, theme, titleUnedited); hostile zips (script/handler injection, javascript: link, path traversal, 3,000 levels, not-a-zip, empty, bad JSON, 2 MB title, XML entity expansion) | 384 compare checks pass; hostile files refused or opened safely, nothing executed |
+| f7 | Claude stub: top-bar AI, Shift+Cmd+Y, Grow Ideas (floating toolbar and context menu, Auto), Summarize Branch, Create with AI, chat tool calls; not_granted, rate_limited, network_error, refused, prompt_too_large, session_expired, malformed JSON, truncated, Stop mid-stream, double send, null capability; adversarial operations (delete root, cycles, javascript: link, HTML titles, 700-op batch, bad JSON, unknown ops) | 83 / 83 |
+| f8 | outline editing both ways with IME, Style panel, markers panel, numbering, Show Branch Only, zoom menu, pan, find, sheets, paste of an indented text outline, copy as text, autosave + reload, two windows on one map, storage blocked, storage full | 30 / 30 |
+| f9 / f9b | 320 random edits against an own tree model with three reloads; 160 edits then 150 undos / 150 redos (stack limit 150) | pass |
+| f10 | 5,000-topic .xmind: open 0.6 s, layout 25 ms, pan p95 17 ms/frame, Ctrl+wheel zoom p95 100 ms, typing ≤ 40 ms/char, save 0.8 s, outline 12 ms | pass |
+| f11 | Xmind shortcut table, Mac and Windows | 60 / 60 each |
+| f12 + chk_export.py | import Markdown / OPML / FreeMind; export through File › Export: PNG, JPEG, SVG, PDF, Markdown, Word, Excel, PowerPoint, OPML, TextBundle, FreeMind, text, Excel (Task), Calendar (Task), each decoded | pass |
+| f13 | dead-control sweep: 262 top-bar, floating-toolbar, status-bar and panel controls (all tabs; run before the last three patches, which touch no panel control) | 0 dead |
+| f14 | exchange sample built only through the UI → `research/filetest/xmind/from-alt.xmind` + `CHECKLIST.md` | built; opening in the real Xmind is for the main session |
+
+### Visible differences from the original that remain (default view)
+
+- Top bar: the menus (Xmind AI Alt, File … Help) sit in the window bar in a browser tab (Xmind uses the macOS menu bar; the installed app moves them there). AI button and search button sit right of the panel toggle where Xmind shows nothing when the panel is open.
+- Central topic: dark navy fill with white text; Xmind's default is white with a dark outline and larger 30 px ExtraBold text. Main topics: pale tints; Xmind uses stronger pastel fills. Topics are smaller at 100 %.
+- Style tab: our level colour row and Quick Style come first; shapes, widths and text options are chip rows, not Xmind's drop-down pickers; for the central topic Structure points to the Map tab instead of Xmind's structure picker + "Clockwise", and Branch shows the line shape only (Xmind adds Line / End / thickness pickers there).
+- Panel tabs are plain tabs with a close ×, not Xmind's segmented control; toggles are checkboxes, not switches.
+- Status bar: full-width bar, help "?" icon and the word "Outliner" instead of Xmind's floating pill with an icon; sheet tab is not a pill.
+- No canvas scrollbars. The floating toolbar appears whenever one topic is selected (reference 02 shows none for the selected central topic of a new map).
+- Narrow widths (<820 px) the panel becomes a drawer over the window, covering the top-bar buttons until closed (Xmind keeps it docked).
+
+### Not tested / open
+
+- Real Claude answers (only stubs). Real Windows (Ctrl+C / Ctrl+V / Ctrl+X clipboard events cannot be produced by the headless browser on this Mac; the other Ctrl bindings were tested with a Windows platform stub).
+- Opening `from-alt.xmind` in the real Xmind (main session, `research/filetest/xmind/CHECKLIST.md`). To-dos are written as Xmind's task-start marker; whether Xmind shows them as checkboxes is in the checklist.
+- The installed window (native menu, drag strip) beyond the stubbed desktop API.
+- P3: export file names turn "file: Sheet" into a double space; a branch folded in Xmind has no fold badge in image exports; .xmind files nested more than a few hundred levels are refused with a message.
+
+## Interface pass 2026-12-02 (default view rebuilt from the six reference screenshots)
+
+Patch `research/alt-src/xmind/src/p28_xmlayout.py` (+ `p28_xmlayout.css`, `p28_xmlayout.js`). Every control keeps its id and handler; the panel's drop-downs, colour wells and switches drive the same controls the panel had before, so behaviour, undo and the file format are unchanged.
+
+### What moved where
+
+| Before | Now | Where it still is |
+|---|---|---|
+| In-window menu row (Xmind AI Alt, File … Help) | gone from the editor bar | ≡ button at the far left (opens the same menus: Xmind AI Alt, File, Edit, Insert, Tools, View, Window, Help); in the installed app the system menu bar (the ≡ button hides there); Home keeps its ☰ button |
+| Undo / Redo buttons | gone (Xmind shows none) | ⌘Z / ⇧⌘Z (Ctrl+Y on Windows), Edit › Undo / Redo |
+| Search-commands button (magnifier) | gone | ⇧⌘K, ⌘F (Find), Edit › Find & Replace, AI › Ask AI… |
+| AI button left of the panel toggle | right end of the top bar, after the panel toggle | also ⇧⌘Y |
+| Floating toolbar over the selected topic (Grow Ideas, relationship, marker, image, note, to-do, format painter) | off by default | Settings › Editor › Show Floating Toolbar turns it back on; Grow Ideas / AI Work Breakdown in the topic context menu; relationship, to-do, + (note, image …) in the centre toolbar; marker on the smiley button; Format Painter in the topic context menu and Edit |
+| Style tab: level colour row | gone | colour wells (Fill, Border, Text) open the same swatches + custom colour |
+| Style tab: Quick Style chips | gone from the panel | topic context menu › Quick Style and Edit › Quick Style (⇧⌥1/2/3/0) |
+| Style tab: Side (Auto / Left / Right) | the direction drop-down under Structure | same |
+| Panel close × | gone | the panel toggle in the top bar, ⌥⌘I, View › Format Panel |
+| Pitch tab: Present button | gone from the panel | ▶ in the bottom-right group, ⌥⌘P, View › Pitch Mode |
+| Full-width status bar with "?" and "Outliner" | floating groups inside the canvas card | sheets pill bottom-left; bottom-right: topic count, 100% ▾, shortcuts (keyboard icon), outline / map icon, ZEN, pitch |
+
+### Default view now
+
+Window frame (dark or light) with a rounded white canvas card and a rounded panel card; top bar on the canvas: ≡, Home pill, file name with "已编辑 / Edited" under it, centre floating toolbar (relationship, summary, boundary, callout, label, to-do, + ▾), right pill (smiley, panel toggle, AI). Default map: white central topic with a thin dark outline, 30 px extra bold; main topics solid pastel (salmon, orange, sage, teal) with dark 18 px text and matching branch curves; clockwise; blue selection outline and blue + handle; no floating toolbar. Panel: 样式 / 演说 / 画布 segmented control; Style = 形状 (header drop-down; 填充 none/solid + well; 边框 pattern + well), 宽度 (PX field + 适应), 文本 (font + size, weight + colour, B I S U Aa, three alignment buttons), 结构 (drop-down + direction), 分支 (shape drop-down; 线条 / 终点; thickness; 彩虹分支 switch; 颜色), 编号, 重设样式. Canvas and Pitch tabs follow references 03 and 04 with drop-downs and switches. Outline view per reference 05 (light, title bar on the central topic, large bullets).
+
+### Differences that remain (and why)
+
+- ≡ menu button left of Home, and the AI button: Xmind has the macOS menu bar and its own (vendor, networked) AI; the browser tab needs the menu button, and the AI entry is required by the owner.
+- File name: ours shows the map's name (Central Topic until renamed) where Xmind shows 未命名 for an unsaved file; our maps are saved locally from the first second.
+- 形状 has no border line-width drop-down (the model has no border width); 分支 for the central topic shows the line shape only (the map-wide line width is in 画布 › 分支线粗细).
+- Font list is system fonts (Default / Serif / Monospace / Rounded / Handwriting), not Xmind's NeverMind; sizes are four steps shown in px (e.g. 28 / 30 / 34 / 39 for the central topic) instead of a free size list; weight is Regular / Bold.
+- Canvas tab: 统一同级主题长度 is an AI action (button), not a switch; the six theme cards are six themes, not six variants of one palette; the skeleton card glyph is our own drawing.
+- Pitch tab: 列表幻灯片 has one option (Auto); 演说方式 offers On the Map / Full Screen instead of Xmind's animation styles.
+- No canvas scrollbars. Home keeps the first-run "Bring your Xmind files" banner (migration rule) and the ☰ menu button.
+
+### Suites on the interface build
+
+f1 41/41 (Windows run 39/41, clipboard host limit), f1b 6/6, f1d 21/21, f1e 19/19, f2 50/50 en-light and zh-dark, f3 widths 447/452 (the 5 misses: the canvas "+" handle of a selected topic partly outside the visible canvas, P3), f4 3/3, f6 49/49 + compare 384/384, f7 84/84 (floating toolbar off by default, then Settings opt-in), f8 30/30, f9 6/6, f9b 5/5, f10 8/8, f11 60/60 Mac and Windows, f12 8/8 + export decode 27/27, f14 2/2; menu crawl 330 leaves en and zh, 0 dead; dead-control sweep of the top bar, the bottom groups and every panel tab (154 controls, en and zh): 0 dead, after one bug found and fixed (Style › Branch › Color threw because its row moved; fixed before this run). The sweep's two sheet-bar misses are a harness race (the sheet bar re-renders during the click); both work in f1/f8. Side-by-side comparisons with the reference are kept in the scratch folder only (they contain the owner's screenshots).
+
+OPEN P0/P1: 0
+
+## Independent QA r2 (stopped early, 2026-12-02)
+
+Stopped by the owner before every suite was done. Patches `research/alt-src/xmind/src/p29_qa2.py` and `p30_bars_keys.py`; own scripts and logs in `research/alt-src/xmind/qa-r2/`. `research/filetest/xmind/from-alt.xmind` was rebuilt through the UI, because the writer changed.
+
+Reachability audit: compared the visible controls (14 states) and every menu of the builds before the re-check, before the interface pass, and now, at 1480 / 920 / 600, in a browser tab and with the system menu. No command lost its last visible path. The command bar (⇧⌘K) is listed only in Keyboard Shortcuts (and in Tools when AI is available).
+
+### Fixed
+| Sev | Problem | Fix |
+|---|---|---|
+| P1 | Saving to .xmind dropped border pattern, width, font, size, underline, text case, alignment, branch line / pattern / end / width, side, and the map's line shape, line width, font, spacing, Colored Branch off, CJK font and canvas switches. The central topic's fill, colour and shape were not read back | written as Xmind style properties (customWidth, border-line-pattern, fo:*, line-*, arrow-end-class) plus `mindmap:fmt` / `mindmap:map`, and read back |
+| P1 | Relationship label drawn behind the central topic in the real Xmind (no control points written) | relationships carry Xmind's `controlPoints` (offsets from each end topic's centre) in JSON and XML, also for sheets not on screen; control points that came from Xmind are kept |
+| P1 | Installed app: Edit › Undo / Redo / Select All were menu roles that never reach the map's own undo (no mouse path to undo once the buttons were gone) | they call the map's undo / redo / select all (text fields keep their own) |
+| P1 | ⇧⌘Y did nothing while a dialog was open (keyboard shortcuts, templates, command bar, save dialog) | the dialog closes and Ask Claude opens |
+| P1 | The Find & Replace bar (Previous, Next, Replace, Close), the relationship-mode Cancel and the AI status chip sat under the floating top bar; the generating bar's Stop sat under the bottom groups on narrow windows | moved below the top bar / above the bottom groups, above both in z-order; every button clickable at 1480 / 920 / 600 |
+| P1 | Find › Replace All replaced only every other matching topic (global regex `lastIndex` carried between topics) | the test restarts for every topic; checked with 7 matching topics (one with the word three times): all replaced, count 7, one undo restores all. Find counting and Next / Previous never used the regex |
+| P1 | Enter / Space / Tab on a keyboard-focused panel control (colour well, swatch, segmented tab) added or edited a topic | a control reached by keyboard gets the key; Esc closes an open colour popover (focus back to its well) or returns focus to the canvas; a toolbar button clicked with the mouse still leaves Enter / Tab to the map |
+
+### Open
+- P2: at ≤ 820 px the open panel drawer covers the bottom-right group and the add-sheet button.
+- P3: legacy XML files: the summary topic's id changes (title kept). A new sheet opens with the central topic already in text editing.
+- Not done: Claude suite, 5,000-topic performance, dead-control crawl, by-eye comparison with the reference screenshots, privacy/licence check, Windows clipboard keys (Ctrl+C / Ctrl+X cannot be produced headless on a Mac), opening the new from-alt.xmind in the real Xmind.
+
+Last run (final build except the last keyboard-focus refinement, which was re-checked with the panel suite and the fix check): panel 631/631, shortcuts 77/77 (Mac), files 39/42 (legacy summary id P3 + one wrong check in my script), core editing 58/59 on the final build (the one miss is an Insert ▾ › Note step that passes on its own), fix check 50/50 + 1/1, Replace All check 7/7.
+
+OPEN P0/P1: 0

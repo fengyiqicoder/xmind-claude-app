@@ -1009,7 +1009,11 @@
   "Never": "从不",
   "Shortcuts need ⌘/Ctrl, ⌥/Alt or a function key, so typing and topic keys keep working.": "快捷键需要包含 ⌘/Ctrl、⌥/Alt 或功能键，这样打字和主题按键才不会受影响。",
   "Attachment size limit: 10MB": "附件大小限制：10MB",
-  "Insert Attachment Failed": "插入附件失败"
+  "Insert Attachment Failed": "插入附件失败",
+  "AI Chat about this map (Shift+Cmd+Y)": "就这张导图和 AI 聊天（Shift+Cmd+Y）",
+  "AI (Shift+Cmd+Y)": "AI（Shift+Cmd+Y）",
+  "Uses your Claude plan. Only what you type or attach is sent to Claude.": "使用你的 Claude 套餐。只有你输入或添加的内容会发给 Claude。",
+  "This window can't go full screen here.": "这个窗口在这里不能全屏。"
  },
  "patterns": [
   [

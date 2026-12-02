@@ -7,7 +7,7 @@ A free AI alternative to Xmind that runs as a Claude artifact: Xmind's layout, n
 - `index.html`: the app (single file).
 - `FEATURES.md`: every control of the original, how each is implemented (code / AI / local / not possible), and the test matrix.
 - `i18n/`: English and Chinese strings.
-- `build/`: patch sources (`src/`), tests (`t/`, `qa/`). Paths written as `$SCRATCH` and `$STORE_REPO` are placeholders.
+- `build/`: patch sources (`src/`, see `build/README.md`) and the `FEATURES.md` generator. Paths written as `$SCRATCH` and `$STORE_REPO` are placeholders.
 
 Part of [Claude AppStore](https://github.com/fengyiqicoder/claude-appstore).
 
