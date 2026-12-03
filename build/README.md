@@ -8,4 +8,4 @@
 
 The build writes `$STORE_REPO/apps/mind-map/index.html`, so it needs a checkout of [Claude AppStore](https://github.com/fengyiqicoder/claude-appstore). Paths written as `$STORE_REPO` (that checkout) are placeholders and must be set before building: replace them in the scripts (the Python files use them as literal text). It needs Python 3 and Node, and no network.
 
-Checked on 2026-12-02: with the store at the commit that shipped this `index.html`, the build reproduces it byte for byte.
+Checked on 2026-12-03: with the store at the commit that shipped this `index.html`, the build reproduces it and the dictionary in `../i18n/` byte for byte.

@@ -1013,7 +1013,12 @@
   "AI Chat about this map (Shift+Cmd+Y)": "就这张导图和 AI 聊天（Shift+Cmd+Y）",
   "AI (Shift+Cmd+Y)": "AI（Shift+Cmd+Y）",
   "Uses your Claude plan. Only what you type or attach is sent to Claude.": "使用你的 Claude 套餐。只有你输入或添加的内容会发给 Claude。",
-  "This window can't go full screen here.": "这个窗口在这里不能全屏。"
+  "This window can't go full screen here.": "这个窗口在这里不能全屏。",
+  "Ask Claude about this map (Shift+Cmd+Y)": "就这张导图问 Claude (Shift+Cmd+Y)",
+  "Attach files": "添加文件",
+  "Attached files": "已添加的文件",
+  "Drop files for Claude to read": "松开，把文件交给 Claude 读",
+  "Summarize the attached files.": "总结一下附件里的文件。"
  },
  "patterns": [
   [
